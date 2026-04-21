@@ -20,101 +20,47 @@
             justify-content: center;
             align-items: center;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            position: relative;
-            overflow-x: hidden;
             padding: 20px;
-        }
-
-        body::before {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
-            animation: pulseGlow 4s ease-in-out infinite;
-            pointer-events: none;
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 0.6; transform: scale(1.05); }
-        }
-
-        .bubble {
-            position: fixed;
-            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), rgba(255,255,255,0.05));
-            border-radius: 50%;
-            pointer-events: none;
-            animation: floatBubble linear infinite;
-            z-index: 0;
-        }
-
-        @keyframes floatBubble {
-            0% {
-                transform: translateY(100vh) scale(0);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.8;
-            }
-            90% {
-                opacity: 0.5;
-            }
-            100% {
-                transform: translateY(-20vh) scale(1);
-                opacity: 0;
-            }
-        }
-
-        .star {
-            position: fixed;
-            background-color: white;
-            border-radius: 50%;
-            pointer-events: none;
-            animation: twinkle 2s ease-in-out infinite;
-            z-index: 0;
-        }
-
-        @keyframes twinkle {
-            0%, 100% { opacity: 0.2; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.3); }
         }
 
         #quiz {
             background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            border-radius: 60px 60px 60px 30px;
+            border-radius: 60px;
             padding: 30px 25px;
             width: 100%;
             max-width: 520px;
             text-align: center;
-            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(255,255,255,0.3);
-            position: relative;
-            z-index: 10;
-            animation: slideUp 0.6s ease-out;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.2);
         }
 
-        @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(40px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+        .title-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .animated-icon {
+            width: 70px;
+            height: 70px;
+            animation: iconFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
         }
 
         h1 {
-            font-size: 48px;
+            font-size: 38px;
             font-weight: 800;
             background: linear-gradient(135deg, #FF6B6B, #FF8E53, #FFD93D, #6BCB77, #4D96FF);
             background-size: 300% 300%;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            margin-bottom: 15px;
-            letter-spacing: 2px;
             animation: gradientShift 3s ease infinite;
         }
 
@@ -133,7 +79,6 @@
             font-weight: 700;
             color: #2c1810;
             margin-bottom: 15px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
         }
 
         .progress-bar-container {
@@ -149,29 +94,21 @@
             height: 100%;
             width: 0%;
             border-radius: 20px;
-            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            background-size: 200% 100%;
-            animation: shimmer 1.5s infinite;
-        }
-
-        @keyframes shimmer {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
+            transition: width 0.4s ease;
         }
 
         #pergunta-text {
-            font-size: 28px;
+            font-size: 26px;
             font-weight: 700;
             color: #1a1a2e;
             margin: 20px 0;
-            line-height: 1.3;
         }
 
         button {
             display: block;
             width: 100%;
-            padding: 16px;
-            margin: 12px 0;
+            padding: 15px;
+            margin: 10px 0;
             border: none;
             border-radius: 50px;
             background: linear-gradient(135deg, #667eea, #764ba2);
@@ -180,25 +117,8 @@
             font-weight: 600;
             font-family: 'Poppins', sans-serif;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: transform 0.2s, box-shadow 0.2s;
             box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        button::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-            transition: left 0.5s;
-        }
-
-        button:hover::before {
-            left: 100%;
         }
 
         button:hover {
@@ -212,78 +132,30 @@
 
         .restart-btn {
             background: linear-gradient(135deg, #FF6B6B, #FF8E53);
-            margin-top: 10px;
+            margin-top: 20px;
         }
 
         footer {
             margin-top: 30px;
             font-size: 14px;
-            font-weight: 500;
             color: rgba(255, 255, 255, 0.9);
             background: rgba(0,0,0,0.2);
             padding: 10px 20px;
             border-radius: 50px;
-            backdrop-filter: blur(5px);
-            z-index: 10;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        .confetti {
-            position: fixed;
-            width: 10px;
-            height: 20px;
-            animation: fall linear forwards;
-            z-index: 1000;
-            pointer-events: none;
-        }
-
-        @keyframes fall {
-            to {
-                transform: translateY(100vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        .celebration-emoji {
-            font-size: 50px;
-            animation: bounce 0.6s ease infinite;
-            display: inline-block;
-        }
-
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-10px); }
         }
 
         .error-message {
             position: fixed;
-            bottom: 20px;
+            bottom: 30px;
             left: 50%;
             transform: translateX(-50%);
-            background: linear-gradient(135deg, #FF6B6B, #ee5a24);
+            background: #FF6B6B;
             color: white;
-            padding: 14px 28px;
-            border-radius: 60px;
+            padding: 12px 24px;
+            border-radius: 50px;
             font-weight: bold;
             z-index: 1000;
-            font-family: 'Poppins', sans-serif;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-            animation: slideInUp 0.3s ease, fadeOut 2.5s forwards;
-            font-size: 16px;
-            text-align: center;
-            backdrop-filter: blur(5px);
-            border: 1px solid rgba(255,255,255,0.3);
-        }
-
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateX(-50%) translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0);
-            }
+            animation: fadeOut 2s forwards;
         }
 
         @keyframes fadeOut {
@@ -293,221 +165,192 @@
         }
 
         @media (max-width: 550px) {
-            #quiz {
-                padding: 20px;
-                border-radius: 40px;
-            }
-            h1 {
-                font-size: 36px;
-            }
-            #pergunta-text {
-                font-size: 22px;
-            }
-            button {
-                padding: 12px;
-                font-size: 16px;
-            }
+            #quiz { padding: 20px; }
+            h1 { font-size: 28px; }
+            .animated-icon { width: 50px; height: 50px; }
+            #pergunta-text { font-size: 20px; }
+            button { padding: 12px; font-size: 16px; }
         }
     </style>
 </head>
 <body>
 
 <div id="quiz">
-    <h1>🎮 KIDS PLAY QUIZZ 🎨</h1>
-    <div id="conteudo">Carregando perguntas...</div>
+    <div class="title-container">
+        <div class="animated-icon">
+            <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="#6c63ff" stroke="#fff" stroke-width="2"/>
+                <text x="50" y="68" text-anchor="middle" font-size="45" fill="white">🎮</text>
+            </svg>
+        </div>
+        <h1>KIDS PLAY QUIZZ</h1>
+    </div>
+    <div id="conteudo"></div>
 </div>
 
 <footer>✨ desenvolvido por Adriano Freitas ✨</footer>
 
 <script>
-    // Banco de questões
-    const bancoDeQuestoes = [
-        {p: "Quanto é 1 + 1?", r: ["2", "3", "5"], c: 0}, {p: "Qual a cor do céu?", r: ["Verde", "Azul", "Rosa"], c: 1}, {p: "Quantas patas tem um gato?", r: ["2", "4", "6"], c: 1}, {p: "Qual animal faz 'au au'?", r: ["Gato", "Pato", "Cachorro"], c: 2}, {p: "Qual o oposto de dia?", r: ["Noite", "Tarde", "Sol"], c: 0},
-        {p: "Quantos dedos temos em uma mão?", r: ["4", "5", "6"], c: 1}, {p: "Qual é a fruta que é amarela?", r: ["Maçã", "Uva", "Banana"], c: 2}, {p: "Quem é o Rei da Selva?", r: ["Leão", "Tigre", "Elefante"], c: 0}, {p: "Quantas rodas tem uma bicicleta?", r: ["1", "2", "3"], c: 1}, {p: "Qual o som do pato?", r: ["Miau", "Quack", "Au au"], c: 1},
-        {p: "Quanto é 5 + 5?", r: ["8", "10", "12"], c: 1}, {p: "Qual animal é conhecido por ser lento?", r: ["Lebre", "Tartaruga", "Cavalo"], c: 1}, {p: "Qual a cor da grama?", r: ["Verde", "Amarela", "Azul"], c: 0}, {p: "Qual o maior animal terrestre?", r: ["Girafa", "Rinoceronte", "Elefante"], c: 2}, {p: "O que usamos para escrever?", r: ["Lápis", "Colher", "Bola"], c: 0},
-        {p: "Quanto é 10 - 2?", r: ["7", "8", "9"], c: 1}, {p: "Qual mês vem depois de Janeiro?", r: ["Março", "Dezembro", "Fevereiro"], c: 2}, {p: "Quantas horas tem um dia?", r: ["12", "24", "48"], c: 1}, {p: "Qual o planeta que vivemos?", r: ["Marte", "Terra", "Vênus"], c: 1}, {p: "O que o peixe faz?", r: ["Voa", "Nada", "Corre"], c: 1},
-        {p: "Quanto é 3 x 3?", r: ["6", "9", "12"], c: 1}, {p: "Qual a capital do Brasil?", r: ["São Paulo", "Rio", "Brasília"], c: 2}, {p: "Quantos lados tem um triângulo?", r: ["3", "4", "5"], c: 0}, {p: "Qual animal põe ovos?", r: ["Cachorro", "Galinha", "Gato"], c: 1}, {p: "Qual é a estação quente?", r: ["Inverno", "Verão", "Outono"], c: 1},
-        {p: "Quanto é 20 / 2?", r: ["8", "10", "12"], c: 1}, {p: "Qual é o metal precioso amarelo?", r: ["Prata", "Ferro", "Ouro"], c: 2}, {p: "Qual inseto produz mel?", r: ["Formiga", "Abelha", "Mosquito"], c: 1}, {p: "Quem descobriu o Brasil?", r: ["Cabral", "Colombo", "Napoleão"], c: 0}, {p: "O que o pato tem nos pés?", r: ["Patins", "Membranas", "Tênis"], c: 1},
-        {p: "Qual o animal que tem pescoço longo?", r: ["Girafa", "Cobra", "Zebra"], c: 0}, {p: "Quanto é 5 x 5?", r: ["20", "25", "30"], c: 1}, {p: "Qual o órgão do coração?", r: ["Pulmão", "Coração", "Estômago"], c: 1}, {p: "O que o sol faz?", r: ["Esfria", "Ilumina", "Chove"], c: 1}, {p: "Quantos anos tem um século?", r: ["10", "50", "100"], c: 2},
-        {p: "Quanto é 100 - 50?", r: ["40", "50", "60"], c: 1}, {p: "Qual animal é um marsupial?", r: ["Canguru", "Cão", "Gato"], c: 0}, {p: "Qual é o maior oceano?", r: ["Atlântico", "Pacífico", "Índico"], c: 1}, {p: "O que é um vertebrado?", r: ["Com osso", "Sem osso", "Planta"], c: 0}, {p: "Qual destes é um gás?", r: ["Oxigênio", "Água", "Ferro"], c: 0},
-        {p: "Qual a raiz quadrada de 9?", r: ["2", "3", "4"], c: 1}, {p: "Qual o menor país do mundo?", r: ["Brasil", "Vaticano", "China"], c: 1}, {p: "Quem pintou a Mona Lisa?", r: ["Picasso", "Da Vinci", "Van Gogh"], c: 1}, {p: "Qual o animal mais rápido?", r: ["Guepardo", "Leão", "Cavalo"], c: 0}, {p: "O que mede o termômetro?", r: ["Peso", "Altura", "Temperatura"], c: 2},
-        {p: "Quanto é 12 x 12?", r: ["124", "144", "134"], c: 1}, {p: "Qual é o elemento da água?", r: ["H2O", "CO2", "O2"], c: 0}, {p: "Qual a língua oficial do Brasil?", r: ["Inglês", "Português", "Espanhol"], c: 1}, {p: "O que significa 'WWW'?", r: ["World Wide Web", "Web Wide World", "World Web Wide"], c: 0}, {p: "Qual a cor da luz?", r: ["Branca", "Preta", "Cinza"], c: 0}
+    // Dados do quiz
+    const questoes = [
+        {p: "Quanto é 1 + 1?", r: ["2", "3", "5"], c: 0},
+        {p: "Qual a cor do céu?", r: ["Verde", "Azul", "Rosa"], c: 1},
+        {p: "Quantas patas tem um gato?", r: ["2", "4", "6"], c: 1},
+        {p: "Qual animal faz 'au au'?", r: ["Gato", "Pato", "Cachorro"], c: 2},
+        {p: "Qual o oposto de dia?", r: ["Noite", "Tarde", "Sol"], c: 0},
+        {p: "Quantos dedos temos em uma mão?", r: ["4", "5", "6"], c: 1},
+        {p: "Qual é a fruta que é amarela?", r: ["Maçã", "Uva", "Banana"], c: 2},
+        {p: "Quem é o Rei da Selva?", r: ["Leão", "Tigre", "Elefante"], c: 0},
+        {p: "Quantas rodas tem uma bicicleta?", r: ["1", "2", "3"], c: 1},
+        {p: "Qual o som do pato?", r: ["Miau", "Quack", "Au au"], c: 1},
+        {p: "Quanto é 5 + 5?", r: ["8", "10", "12"], c: 1},
+        {p: "Qual animal é conhecido por ser lento?", r: ["Lebre", "Tartaruga", "Cavalo"], c: 1},
+        {p: "Qual a cor da grama?", r: ["Verde", "Amarela", "Azul"], c: 0},
+        {p: "Qual o maior animal terrestre?", r: ["Girafa", "Rinoceronte", "Elefante"], c: 2},
+        {p: "O que usamos para escrever?", r: ["Lápis", "Colher", "Bola"], c: 0},
+        {p: "Quanto é 10 - 2?", r: ["7", "8", "9"], c: 1},
+        {p: "Qual mês vem depois de Janeiro?", r: ["Março", "Dezembro", "Fevereiro"], c: 2},
+        {p: "Quantas horas tem um dia?", r: ["12", "24", "48"], c: 1},
+        {p: "Qual o planeta que vivemos?", r: ["Marte", "Terra", "Vênus"], c: 1},
+        {p: "O que o peixe faz?", r: ["Voa", "Nada", "Corre"], c: 1},
+        {p: "Quanto é 3 x 3?", r: ["6", "9", "12"], c: 1},
+        {p: "Qual a capital do Brasil?", r: ["São Paulo", "Rio", "Brasília"], c: 2},
+        {p: "Quantos lados tem um triângulo?", r: ["3", "4", "5"], c: 0},
+        {p: "Qual animal põe ovos?", r: ["Cachorro", "Galinha", "Gato"], c: 1},
+        {p: "Qual é a estação quente?", r: ["Inverno", "Verão", "Outono"], c: 1},
+        {p: "Quanto é 20 / 2?", r: ["8", "10", "12"], c: 1},
+        {p: "Qual é o metal precioso amarelo?", r: ["Prata", "Ferro", "Ouro"], c: 2},
+        {p: "Qual inseto produz mel?", r: ["Formiga", "Abelha", "Mosquito"], c: 1},
+        {p: "Quem descobriu o Brasil?", r: ["Cabral", "Colombo", "Napoleão"], c: 0},
+        {p: "O que o pato tem nos pés?", r: ["Patins", "Membranas", "Tênis"], c: 1},
+        {p: "Qual o animal que tem pescoço longo?", r: ["Girafa", "Cobra", "Zebra"], c: 0},
+        {p: "Quanto é 5 x 5?", r: ["20", "25", "30"], c: 1},
+        {p: "Qual o órgão do coração?", r: ["Pulmão", "Coração", "Estômago"], c: 1},
+        {p: "O que o sol faz?", r: ["Esfria", "Ilumina", "Chove"], c: 1},
+        {p: "Quantos anos tem um século?", r: ["10", "50", "100"], c: 2},
+        {p: "Quanto é 100 - 50?", r: ["40", "50", "60"], c: 1},
+        {p: "Qual animal é um marsupial?", r: ["Canguru", "Cão", "Gato"], c: 0},
+        {p: "Qual é o maior oceano?", r: ["Atlântico", "Pacífico", "Índico"], c: 1},
+        {p: "O que é um vertebrado?", r: ["Com osso", "Sem osso", "Planta"], c: 0},
+        {p: "Qual destes é um gás?", r: ["Oxigênio", "Água", "Ferro"], c: 0},
+        {p: "Qual a raiz quadrada de 9?", r: ["2", "3", "4"], c: 1},
+        {p: "Qual o menor país do mundo?", r: ["Brasil", "Vaticano", "China"], c: 1},
+        {p: "Quem pintou a Mona Lisa?", r: ["Picasso", "Da Vinci", "Van Gogh"], c: 1},
+        {p: "Qual o animal mais rápido?", r: ["Guepardo", "Leão", "Cavalo"], c: 0},
+        {p: "O que mede o termômetro?", r: ["Peso", "Altura", "Temperatura"], c: 2},
+        {p: "Quanto é 12 x 12?", r: ["124", "144", "134"], c: 1},
+        {p: "Qual é o elemento da água?", r: ["H2O", "CO2", "O2"], c: 0},
+        {p: "Qual a língua oficial do Brasil?", r: ["Inglês", "Português", "Espanhol"], c: 1},
+        {p: "O que significa 'WWW'?", r: ["World Wide Web", "Web Wide World", "World Web Wide"], c: 0},
+        {p: "Qual a cor da luz?", r: ["Branca", "Preta", "Cinza"], c: 0}
     ];
 
-    let atual = 0;
+    let indiceAtual = 0;
 
-    // Funções de animação de fundo
-    function createBubbles() {
-        for (let i = 0; i < 20; i++) {
-            const bubble = document.createElement('div');
-            bubble.classList.add('bubble');
-            const size = Math.random() * 60 + 20;
-            bubble.style.width = size + 'px';
-            bubble.style.height = size + 'px';
-            bubble.style.left = Math.random() * 100 + '%';
-            bubble.style.animationDuration = Math.random() * 8 + 5 + 's';
-            bubble.style.animationDelay = Math.random() * 10 + 's';
-            document.body.appendChild(bubble);
+    function mostrarMensagemErro() {
+        const msg = document.createElement('div');
+        msg.className = 'error-message';
+        msg.innerHTML = '❌ Resposta errada! Voltando ao início do nível... ❌';
+        document.body.appendChild(msg);
+        setTimeout(() => msg.remove(), 2000);
+    }
+
+    function mostrarConfete() {
+        for (let i = 0; i < 30; i++) {
+            const confete = document.createElement('div');
+            confete.style.position = 'fixed';
+            confete.style.left = Math.random() * 100 + '%';
+            confete.style.top = '-20px';
+            confete.style.width = Math.random() * 10 + 5 + 'px';
+            confete.style.height = Math.random() * 15 + 5 + 'px';
+            confete.style.backgroundColor = ['#FF6B6B', '#FFD93D', '#6BCB77', '#4D96FF'][Math.floor(Math.random() * 4)];
+            confete.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+            confete.style.animation = 'fall ' + (Math.random() * 2 + 1) + 's linear forwards';
+            confete.style.zIndex = '1000';
+            document.body.appendChild(confete);
+            setTimeout(() => confete.remove(), 3000);
         }
     }
 
-    function createStars() {
-        for (let i = 0; i < 50; i++) {
-            const star = document.createElement('div');
-            star.classList.add('star');
-            const size = Math.random() * 4 + 2;
-            star.style.width = size + 'px';
-            star.style.height = size + 'px';
-            star.style.left = Math.random() * 100 + '%';
-            star.style.top = Math.random() * 100 + '%';
-            star.style.animationDuration = Math.random() * 3 + 1.5 + 's';
-            star.style.animationDelay = Math.random() * 5 + 's';
-            document.body.appendChild(star);
-        }
-    }
-
-    function launchConfetti() {
-        const colors = ['#FF6B6B', '#FFD93D', '#6BCB77', '#4D96FF', '#FF8E53', '#764ba2', '#FF85B3'];
-        for (let i = 0; i < 100; i++) {
-            const confetti = document.createElement('div');
-            confetti.classList.add('confetti');
-            confetti.style.left = Math.random() * 100 + '%';
-            confetti.style.width = Math.random() * 12 + 6 + 'px';
-            confetti.style.height = Math.random() * 18 + 8 + 'px';
-            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
-            confetti.style.animationDuration = Math.random() * 3 + 2 + 's';
-            confetti.style.animationDelay = Math.random() * 0.5 + 's';
-            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0%';
-            document.body.appendChild(confetti);
-            setTimeout(() => confetti.remove(), 4000);
-        }
-    }
-
-    function showErrorAnimation() {
-        const quizDiv = document.getElementById('quiz');
-        quizDiv.style.transform = 'scale(0.98)';
-        setTimeout(() => { quizDiv.style.transform = 'scale(1)'; }, 150);
-        quizDiv.style.animation = 'shakeAnim 0.4s ease-in-out';
-        setTimeout(() => { quizDiv.style.animation = ''; }, 400);
-    }
-
-    function showResetMessage(nivel) {
-        const errorMsg = document.createElement('div');
-        errorMsg.className = 'error-message';
-        errorMsg.innerHTML = '❌ RESPOSTA ERRADA! ❌<br>🔄 Voltando para o início do NÍVEL ' + nivel + '... 🔄';
-        document.body.appendChild(errorMsg);
-        setTimeout(() => errorMsg.remove(), 2500);
-    }
-
-    function showSuccessAnimation() {
-        for (let i = 0; i < 10; i++) {
-            const conf = document.createElement('div');
-            conf.classList.add('confetti');
-            conf.style.left = (Math.random() * 80 + 10) + '%';
-            conf.style.width = '6px';
-            conf.style.height = '12px';
-            conf.style.background = '#6BCB77';
-            conf.style.animationDuration = '0.8s';
-            document.body.appendChild(conf);
-            setTimeout(() => conf.remove(), 1000);
-        }
-        const quizDiv = document.getElementById('quiz');
-        quizDiv.style.animation = 'successPulse 0.3s ease';
-        setTimeout(() => { quizDiv.style.animation = ''; }, 300);
-    }
-
-    // Função principal que desenha o quiz
-    function desenharQuiz() {
+    function desenhar() {
         const container = document.getElementById('conteudo');
         
-        if (atual >= bancoDeQuestoes.length) {
-            launchConfetti();
+        if (indiceAtual >= questoes.length) {
+            mostrarConfete();
             container.innerHTML = `
                 <div style="text-align: center;">
-                    <div class="celebration-emoji">🏆🎉✨</div>
-                    <h1 style="font-size: 32px; background: linear-gradient(135deg, gold, #FF8E53); -webkit-background-clip: text; background-clip: text; color: transparent; margin: 20px 0;">PARABÉNS!</h1>
-                    <p style="font-size: 22px; font-weight: 600; color: #1a1a2e; margin: 15px 0;">AGORA VC É UM JUSA GÊNIO!</p>
-                    <div class="celebration-emoji" style="font-size: 60px;">⭐🌟⭐</div>
-                    <button class="restart-btn" onclick="reiniciarQuiz()" style="margin-top: 30px;">🎮 JOGAR NOVAMENTE 🎮</button>
+                    <div style="font-size: 60px;">🏆🎉✨</div>
+                    <h2 style="color: #FF8E53; margin: 20px 0;">PARABÉNS!</h2>
+                    <p style="font-size: 20px; font-weight: 600; margin: 15px 0;">AGORA VOCÊ É UM GÊNIO!</p>
+                    <button class="restart-btn" onclick="reiniciar()">🎮 JOGAR NOVAMENTE 🎮</button>
                 </div>
             `;
             return;
         }
         
-        const q = bancoDeQuestoes[atual];
-        const nivel = Math.floor(atual / 5) + 1;
-        const questaoNoNivel = (atual % 5) + 1;
-        const percentual = (atual / bancoDeQuestoes.length) * 100;
+        const q = questoes[indiceAtual];
+        const nivel = Math.floor(indiceAtual / 5) + 1;
+        const questaoNivel = (indiceAtual % 5) + 1;
+        const progresso = (indiceAtual / questoes.length) * 100;
         
         let html = `
-            <div class="level-badge">
-                🌟 NÍVEL ${nivel} - Questão ${questaoNoNivel}/5 🌟
-            </div>
-            <div style="font-size: 14px; font-weight: 600; color: #555; margin: 5px 0;">
-                Progresso total: ${atual} / ${bancoDeQuestoes.length}
-            </div>
+            <div class="level-badge">🌟 NÍVEL ${nivel} - Questão ${questaoNivel}/5 🌟</div>
+            <div style="font-size: 13px; color: #666;">Progresso: ${indiceAtual} / ${questoes.length}</div>
             <div class="progress-bar-container">
-                <div class="progress-fill" style="width: ${percentual}%;"></div>
+                <div class="progress-fill" style="width: ${progresso}%;"></div>
             </div>
             <p id="pergunta-text">${q.p}</p>
         `;
         
-        const emojis = ['🔵', '🟢', '🟠'];
         for (let i = 0; i < q.r.length; i++) {
-            html += `<button onclick="responder(${i})">${emojis[i]} ${q.r[i]}</button>`;
+            const emoji = i === 0 ? '🔵' : (i === 1 ? '🟢' : '🟠');
+            html += `<button onclick="responder(${i})">${emoji} ${q.r[i]}</button>`;
         }
         
         container.innerHTML = html;
     }
 
-    // Função para responder
-    window.responder = function(escolhida) {
-        if (escolhida === bancoDeQuestoes[atual].c) {
-            showSuccessAnimation();
-            atual++;
-            desenharQuiz();
+    function responder(escolha) {
+        const questao = questoes[indiceAtual];
+        
+        if (escolha === questao.c) {
+            // Acertou
+            indiceAtual++;
+            desenhar();
         } else {
-            const nivelAtual = Math.floor(atual / 5);
-            const inicioDoNivel = nivelAtual * 5;
-            const nivelNumero = nivelAtual + 1;
+            // Errou - volta para o início do nível
+            const nivelAtual = Math.floor(indiceAtual / 5);
+            const inicioNivel = nivelAtual * 5;
+            indiceAtual = inicioNivel;
+            mostrarMensagemErro();
+            desenhar();
             
-            showErrorAnimation();
-            showResetMessage(nivelNumero);
-            
-            atual = inicioDoNivel;
-            
-            setTimeout(() => {
-                desenharQuiz();
-            }, 300);
+            // Efeito de tremor no card
+            const quizDiv = document.getElementById('quiz');
+            quizDiv.style.transform = 'scale(0.98)';
+            setTimeout(() => { quizDiv.style.transform = 'scale(1)'; }, 150);
         }
-    };
+    }
 
-    // Função para reiniciar
-    window.reiniciarQuiz = function() {
-        atual = 0;
-        desenharQuiz();
-    };
+    function reiniciar() {
+        indiceAtual = 0;
+        desenhar();
+    }
 
-    // Adicionar estilos de animação
-    const styleSheet = document.createElement('style');
-    styleSheet.textContent = `
-        @keyframes shakeAnim {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            75% { transform: translateX(6px); }
-        }
-        @keyframes successPulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.02); box-shadow: 0 0 20px rgba(107,203,119,0.8); }
-            100% { transform: scale(1); }
+    // Adicionar animação de queda dos confetes
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
         }
     `;
-    document.head.appendChild(styleSheet);
+    document.head.appendChild(style);
 
-    // Inicializar
-    createBubbles();
-    createStars();
-    desenharQuiz();
+    // Iniciar o quiz
+    desenhar();
 </script>
 </body>
 </html>
